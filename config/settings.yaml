@@ -1,0 +1,36 @@
+# ===== 全局配置 =====
+app:
+  name: "新能源汽车行业商业分析智能体"
+  version: "0.1.0"
+  target_industry: "新能源汽车"
+
+llm:
+  temperature: 0.2          # 低温度降低幻觉
+  max_tokens: 2048
+  timeout_seconds: 60
+
+# 分析框架定义（规划层会按此生成子问题）
+frameworks:
+  PEST:
+    dimensions:
+      - P   # 政治/政策
+      - E   # 经济
+      - S   # 社会
+      - T   # 技术
+  SWOT:
+    dimensions: [S, W, O, T]
+  PORTER5:
+    dimensions: [供应商议价力, 购买者议价力, 新进入者威胁, 替代品威胁, 同业竞争]
+
+# 反思层阈值
+reflection:
+  min_evidence_per_conclusion: 2   # 单条结论最少证据数，否则标"待核实"
+  citation_regex: '\[E\d+\]'      # 报告中引用标记的正则
+
+paths:
+  data_dir: "data"
+  evidence_db: "data/evidence.json"
+  vector_db: "data/chroma"
+  sources_dir: "data/sources"
+  output_dir: "output"
+  charts_dir: "output/charts"
