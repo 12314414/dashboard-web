@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowDownLeft, ArrowUpRight, PiggyBank, TrendingUp, Wallet,
+  ArrowDownLeft, ArrowUpRight, PiggyBank, TrendingUp, Wallet, BarChart3,
 } from "lucide-react";
 import { Line, LineChart, ResponsiveContainer } from "recharts";
 import { api, Mode } from "../lib/api";
 
 const iconMap: Record<string, any> = {
-  Wallet, ArrowDownLeft, PiggyBank, ArrowUpRight, TrendingUp,
+  Wallet, ArrowDownLeft, PiggyBank, ArrowUpRight, TrendingUp, BarChart3,
 };
 
 type Kpi = {
