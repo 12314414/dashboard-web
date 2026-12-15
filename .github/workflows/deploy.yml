@@ -1,11 +1,9 @@
-# 自动构建并部署 Vite 项目到 GitHub Pages
-# 触发：每次 push 到 main 分支
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
-  workflow_dispatch: {}   # 允许手动触发
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -19,27 +17,28 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dashboard-web
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
           cache-dependency-path: dashboard-web/package-lock.json
 
-      - name: Install deps
-        working-directory: dashboard-web
+      - name: Install dependencies
         run: npm ci
 
       - name: Build
-        working-directory: dashboard-web
+        env:
+          # 部署时设置 base 路径为仓库名（GitHub Pages 默认路径）
+          GITHUB_PAGES_BASE: /${{ github.event.repository.name }}/
         run: npm run build
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: dashboard-web/dist
 
@@ -50,6 +49,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4

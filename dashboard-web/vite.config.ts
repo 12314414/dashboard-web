@@ -1,10 +1,17 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// GitHub Pages 部署路径：https://12314414.github.io/today-eats/
+// GitHub Pages 部署时，仓库名作为 base 路径
+// 例：https://<user>.github.io/dashboard-web/ → base: "/dashboard-web/"
+// 本地开发保持 "/"
 export default defineConfig({
-  base: "/today-eats/",
   plugins: [react()],
+  // 部署到 GitHub Pages 时必须设置（仓库名）
+  base: process.env.GITHUB_PAGES_BASE || "/",
+  build: {
+    outDir: "dist",
+    sourcemap: false,
+  },
   server: {
     port: 5173,
     open: true,
