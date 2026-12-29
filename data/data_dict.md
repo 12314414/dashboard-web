@@ -39,15 +39,39 @@
 
 ## 4. 数据源 CSV
 
+> **单位口径**：`market_size_billion_yuan` 单位为**十亿元**，页面展示统一换算为**亿元**（×10）。
+> 每份 CSV 均含 `source` / `source_url` / `as_of` 三列，满足「标注发布主体与发布时间」的强制要求。
+> `source_url` 当前为机构官网，具体报告页需人工核对后替换为深链；未核对的证据在前端标注「待核实」。
+
 ### market_size_nev.csv
-- `year` 年份
-- `market_size_billion_yuan` 市场规模（十亿元）
-- `sales_volume_million` 销量（百万辆）
+
+| 字段 | 说明 |
+|---|---|
+| year | 年份 |
+| market_size_billion_yuan | 市场规模（十亿元） |
+| sales_volume_million | 销量（百万辆） |
+| note | 口径说明 |
+| source | 发布主体（中国汽车工业协会） |
+| source_url | 机构官网 |
+| as_of | 数据发布日 |
 
 ### market_share_2024.csv
-- `company` 企业名
-- `sales_volume_million` 销量
-- `market_share_pct` 市占率
+
+| 字段 | 说明 |
+|---|---|
+| company | 企业名 |
+| sales_volume_million | 销量（百万辆） |
+| market_share_pct | 市占率（%） |
+| by_year | 数据年份 |
+| source | 发布主体（乘联会） |
+| source_url | 机构官网 |
+| as_of | 数据发布日 |
 
 ### gross_margin_sample.csv
+
 - `company` / `year` / `gross_margin_pct` / `source`
+
+## 5. 前端单一数据源
+
+`dashboard-web/src/data/industry.ts` 是前端唯一数值来源，与上述 CSV 逐行一致；
+CAGR / CR4 / 平均毛利率均由该文件现算，组件禁止硬编码结果，避免"页面数字与数据文件不一致"。

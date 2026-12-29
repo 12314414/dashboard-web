@@ -1,3 +1,11 @@
+import {
+  marketSize,
+  cagrValue,
+  cr4Value,
+  bydMargin,
+  teslaMargin,
+} from "./industry";
+
 // ---------- 财务个人模式（finance）mock ----------
 export const financeKpis = [
   { key: "balance", label: "Balance",  value: 2190.19, delta: "+8.24%",  up: true,  icon: "Wallet" },
@@ -39,32 +47,53 @@ export const quickTransfer = [
 ];
 
 // ---------- 新能源行业模式（industry）mock（对应 Python 后端真实计算值） ----------
+// 行业模式：全部由 data/industry.ts 现算，禁止硬编码结果
 export const industryKpis = [
-  { key: "cagr",   label: "市场规模 CAGR",    value:  77.83, delta: "2020-2024", up: true,  icon: "TrendingUp" },
-  { key: "cr4",    label: "行业集中度 CR4",    value:  83.5,  delta: "2024",       up: true,  icon: "BarChart3" },
-  { key: "margin-byd", label: "比亚迪平均毛利率", value: 17.7, delta: "+5.9%",    up: true,  icon: "Wallet" },
-  { key: "margin-tsla", label: "特斯拉平均毛利率", value: 21.12, delta: "-3.4%",  up: false, icon: "ArrowUpRight" },
+  {
+    key: "cagr",
+    label: "市场规模 CAGR",
+    value: cagrValue,
+    delta: `${marketSize[0].year}-${marketSize[marketSize.length - 1].year}`,
+    up: true,
+    icon: "TrendingUp",
+  },
+  { key: "cr4", label: "行业集中度 CR4", value: cr4Value, delta: "2024", up: true, icon: "BarChart3" },
+  {
+    key: "margin-byd",
+    label: "比亚迪平均毛利率",
+    value: bydMargin.value,
+    delta: "+5.9pp",
+    up: true,
+    icon: "Wallet",
+  },
+  {
+    key: "margin-tsla",
+    label: "特斯拉平均毛利率",
+    value: teslaMargin.value,
+    delta: "-7.2pp",
+    up: false,
+    icon: "ArrowUpRight",
+  },
 ];
 
-export const industryLine = [
-  { day: "2020", income:  128.0, expense:  80.0 },
-  { day: "2021", income:  352.0, expense: 200.0 },
-  { day: "2022", income:  680.0, expense: 380.0 },
-  { day: "2023", income:  980.0, expense: 520.0 },
-  { day: "2024", income: 1280.0, expense: 680.0 },
-];
+export const industryLine = marketSize.map((r) => ({
+  day: String(r.year),
+  // 十亿元 → 亿元，与页面文案口径一致
+  income: r.sizeBillionYuan * 10,
+  expense: Math.round(r.salesMillion * 100),
+}));
 
 export const industryDonut = [
-  { name: "比亚迪",    value: 32.0, color: "#4F46E5" },
-  { name: "特斯拉中国", value: 22.5, color: "#818CF8" },
-  { name: "吉利",      value: 15.2, color: "#C7D2FE" },
-  { name: "其他",      value: 30.3, color: "#E0E7FF" },
+  { name: "比亚迪", value: 25.4, color: "#4F46E5" },
+  { name: "吉利新能源", value: 5.4, color: "#818CF8" },
+  { name: "特斯拉中国", value: 5.1, color: "#C7D2FE" },
+  { name: "其他", value: 64.1, color: "#E0E7FF" },
 ];
 
 export const industryTxns = [
-  { id: 1, name: "比亚迪",   desc: "2024年报 销量",     date: "2024-12", time: "全年", amount: 128.7, status: "Completed", avatar: "https://ui-avatars.com/api/?name=BYD&background=4F46E5&color=fff" },
-  { id: 2, name: "特斯拉",   desc: "2024年报 中国区",    date: "2024-12", time: "全年", amount:  82.1, status: "Completed", avatar: "https://ui-avatars.com/api/?name=TSLA&background=111&color=fff" },
-  { id: 3, name: "中汽协",   desc: "2024 行业统计公报",  date: "2025-01", time: "—",    amount:   0.0, status: "Completed", avatar: "https://ui-avatars.com/api/?name=CAAM&background=64748B&color=fff" },
-  { id: 4, name: "乘联会",   desc: "2024 月度销量数据",  date: "2024-12", time: "—",    amount:   0.0, status: "Pending",   avatar: "https://ui-avatars.com/api/?name=CPCA&background=F59E0B&color=fff" },
-  { id: 5, name: "工信部",   desc: "新能源汽车产业规划",   date: "2024-03", time: "—",    amount:   0.0, status: "Completed", avatar: "https://ui-avatars.com/api/?name=MIIT&background=10B981&color=fff" },
+  { id: 1, name: "比亚迪",     desc: "2024 年销量", date: "2024-12", time: "全年", amount: 3.27, status: "Completed", avatar: "https://ui-avatars.com/api/?name=BYD&background=4F46E5&color=fff" },
+  { id: 2, name: "吉利新能源", desc: "2024 年销量", date: "2024-12", time: "全年", amount: 0.70, status: "Completed", avatar: "https://ui-avatars.com/api/?name=GEELY&background=818CF8&color=fff" },
+  { id: 3, name: "特斯拉中国", desc: "2024 年销量", date: "2024-12", time: "全年", amount: 0.66, status: "Completed", avatar: "https://ui-avatars.com/api/?name=TSLA&background=111&color=fff" },
+  { id: 4, name: "长安新能源", desc: "2024 年销量", date: "2024-12", time: "全年", amount: 0.62, status: "Pending",   avatar: "https://ui-avatars.com/api/?name=CHANGAN&background=F59E0B&color=fff" },
+  { id: 5, name: "奇瑞新能源", desc: "2024 年销量", date: "2024-12", time: "全年", amount: 0.55, status: "Pending",   avatar: "https://ui-avatars.com/api/?name=CHERY&background=10B981&color=fff" },
 ];

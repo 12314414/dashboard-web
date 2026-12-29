@@ -9,6 +9,9 @@ import Transactions from "./components/Transactions";
 import CreditCardWidget from "./components/CreditCardWidget";
 import AskDrill from "./components/AskDrill";
 import ReportPanel from "./components/ReportPanel";
+import CalcPanel from "./components/CalcPanel";
+import FrameworkPanel from "./components/FrameworkPanel";
+import EvidencePanel from "./components/EvidencePanel";
 import HealthBadge from "./components/HealthBadge";
 import ProfilePage from "./pages/ProfilePage";
 import SettingsPage from "./pages/SettingsPage";
@@ -90,10 +93,17 @@ export default function App() {
                   <Transactions mode={mode} />
 
                   {mode === "industry" && (
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                      <AskDrill />
-                      <ReportPanel />
-                    </div>
+                    <>
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <AskDrill />
+                        <ReportPanel />
+                      </div>
+                      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                        <CalcPanel />
+                        <FrameworkPanel />
+                      </div>
+                      <EvidencePanel />
+                    </>
                   )}
                 </section>
                 <aside className="min-w-0">

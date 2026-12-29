@@ -47,7 +47,8 @@ def build_kpis():
 def build_finances():
     df = financial_csv.load_market_size()
     return [
-        {"day": str(int(r.year)), "income": float(r.market_size_billion_yuan),
+        # 十亿元 → 亿元，与前端文案口径一致
+        {"day": str(int(r.year)), "income": float(r.market_size_billion_yuan) * 10,
          "expense": float(r.sales_volume_million) * 100}
         for _, r in df.iterrows()
     ]
@@ -56,11 +57,13 @@ def build_finances():
 def build_expenses():
     df = financial_csv.load_market_share()
     palette = ["#4F46E5", "#818CF8", "#C7D2FE", "#E0E7FF", "#A5B4FC", "#6366F1"]
-    items = df.sort_values("market_share_pct", ascending=False).head(4)
+    items = df.sort_values("market_share_pct", ascending=False).head(3)
+    rest = round(100 - float(items["market_share_pct"].sum()), 2)
+    rows = [(row.company, float(row.market_share_pct)) for _, row in items.iterrows()]
+    rows.append(("其他", rest))
     return [
-        {"name": row.company, "value": float(row.market_share_pct),
-         "color": palette[i % len(palette)]}
-        for i, (_, row) in enumerate(items.iterrows())
+        {"name": name, "value": value, "color": palette[i % len(palette)]}
+        for i, (name, value) in enumerate(rows)
     ]
 
 
