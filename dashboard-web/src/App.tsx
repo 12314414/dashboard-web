@@ -7,7 +7,8 @@ import FinancesLine from "./components/FinancesLine";
 import ExpenseDonut from "./components/ExpenseDonut";
 import Transactions from "./components/Transactions";
 import CreditCardWidget from "./components/CreditCardWidget";
-import AskDrill from "./components/AskDrill";
+import ChatPanel from "./components/ChatPanel";
+import ChartGallery from "./components/ChartGallery";
 import ReportPanel from "./components/ReportPanel";
 import CalcPanel from "./components/CalcPanel";
 import FrameworkPanel from "./components/FrameworkPanel";
@@ -95,13 +96,14 @@ export default function App() {
                   {mode === "industry" && (
                     <>
                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        <AskDrill />
+                        <ChatPanel />
                         <ReportPanel />
                       </div>
                       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
                         <CalcPanel />
                         <FrameworkPanel />
                       </div>
+                      <ChartGallery />
                       <EvidencePanel />
                     </>
                   )}

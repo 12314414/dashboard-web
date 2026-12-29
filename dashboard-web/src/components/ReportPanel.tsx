@@ -24,11 +24,14 @@ export default function ReportPanel() {
   };
 
   return (
-    <div className="bg-white rounded-card p-5 shadow-card">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <FileText size={18} className="text-brand" />
-          <h3 className="font-semibold">行业分析报告</h3>
+    <div className="bg-white dark:bg-slate-800 rounded-card p-5 shadow-card">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <FileText size={16} strokeWidth={1.8} className="text-brand shrink-0" />
+          <h3 className="font-semibold text-ink dark:text-slate-100">行业分析报告</h3>
+          <span className="shrink-0 text-[10px] px-1.5 py-0.5 rounded-chip bg-indigo-50 text-brand dark:bg-indigo-500/10">
+            AI 生成，仅供参考
+          </span>
         </div>
         <div className="flex gap-2">
           <button
@@ -49,7 +52,7 @@ export default function ReportPanel() {
       </div>
 
       {md ? (
-        <pre className="mt-3 whitespace-pre-wrap text-sm bg-slate-50 rounded-chip p-4 max-h-72 overflow-auto">
+        <pre className="mt-3 whitespace-pre-wrap text-xs leading-relaxed bg-slate-50 dark:bg-slate-700/40 text-slate-700 dark:text-slate-200 rounded-chip p-4 max-h-72 overflow-auto">
           {md}
         </pre>
       ) : (

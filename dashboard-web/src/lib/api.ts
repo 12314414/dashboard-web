@@ -262,4 +262,10 @@ export const api = {
     }
     return FALLBACK_REPORT as T;
   },
+
+  chat: async (messages: { role: string; content: string }[]): Promise<string> => {
+    const text = await callAI(messages as ChatMsg[]);
+    if (text) return text;
+    return "（离线演示）当前未连接大模型服务。可点击上方快捷追问，查看基于本地 CSV 现算的归因与证据。";
+  },
 };
