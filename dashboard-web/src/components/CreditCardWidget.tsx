@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Plus, ArrowRight } from "lucide-react";
 import { api, Mode } from "../lib/api";
 import { useToast } from "../lib/toast";
+import Avatar from "./Avatar";
 
 type CardsResp = { balance: number; quickTransfer: string[] };
 
@@ -76,8 +77,8 @@ export default function CreditCardWidget({ mode }: { mode: Mode }) {
         <h3 className="font-semibold">Quick Transfer</h3>
         <div className="mt-4 flex items-center justify-between">
           <div className="flex -space-x-2">
-            {data.quickTransfer.map((src, i) => (
-              <img key={i} src={src} className="w-9 h-9 rounded-full ring-2 ring-white object-cover" alt="" />
+            {data.quickTransfer.map((name, i) => (
+              <Avatar key={i} name={name} size={36} className="ring-2 ring-white" />
             ))}
           </div>
           <button className="w-8 h-8 rounded-chip bg-indigo-50 text-brand grid place-items-center hover:bg-brand hover:text-white transition">

@@ -1,14 +1,12 @@
+import Avatar from "../components/Avatar";
+
 export default function ProfilePage() {
   return (
     <div className="space-y-6 animate-[fadeIn_.3s_ease-out]">
       {/* 头像卡片 */}
       <div className="bg-white dark:bg-slate-800 rounded-card p-6 shadow-card">
         <div className="flex items-center gap-4">
-          <img
-            src="https://i.pravatar.cc/120?img=1"
-            alt="avatar"
-            className="w-20 h-20 rounded-full ring-4 ring-indigo-50"
-          />
+          <Avatar name="Nashat Mehboob" size={80} className="ring-4 ring-indigo-50" />
           <div>
             <h2 className="text-xl font-semibold">Nashat Mehboob</h2>
             <p className="text-sm text-sub">nashat@peymen.com · Premium 用户</p>

@@ -32,19 +32,15 @@ export const financeDonut = [
 ];
 
 export const financeTxns = [
-  { id: 1, name: "Cameron Williamson", desc: "Figma",        date: "10/02/22", time: "10:27:19 AM", amount: -17.32, status: "Pending",    avatar: "https://i.pravatar.cc/40?img=11" },
-  { id: 2, name: "Courtney Henry",     desc: "Netflix",      date: "11/02/22", time: "12:22:21 AM", amount:   9.21, status: "Completed",  avatar: "https://i.pravatar.cc/40?img=5"  },
-  { id: 3, name: "Eleanor Pena",       desc: "Spotify",      date: "10/01/22", time: "10:11:39 AM", amount: -14.99, status: "Completed",  avatar: "https://i.pravatar.cc/40?img=9"  },
-  { id: 4, name: "Kristin Watson",     desc: "Upwork",       date: "09/30/22", time: "09:02:11 PM", amount: 240.00, status: "Completed",  avatar: "https://i.pravatar.cc/40?img=17" },
-  { id: 5, name: "Robert Fox",        desc: "Starbucks",    date: "09/29/22", time: "08:45:02 AM", amount:  -6.50, status: "Pending",    avatar: "https://i.pravatar.cc/40?img=15" },
+  { id: 1, name: "Cameron Williamson", desc: "Figma",        date: "10/02/22", time: "10:27:19 AM", amount: -17.32, status: "Pending"    },
+  { id: 2, name: "Courtney Henry",     desc: "Netflix",      date: "11/02/22", time: "12:22:21 AM", amount:   9.21, status: "Completed"  },
+  { id: 3, name: "Eleanor Pena",       desc: "Spotify",      date: "10/01/22", time: "10:11:39 AM", amount: -14.99, status: "Completed"  },
+  { id: 4, name: "Kristin Watson",     desc: "Upwork",       date: "09/30/22", time: "09:02:11 PM", amount: 240.00, status: "Completed"  },
+  { id: 5, name: "Robert Fox",        desc: "Starbucks",    date: "09/29/22", time: "08:45:02 AM", amount:  -6.50, status: "Pending"    },
 ];
 
-export const quickTransfer = [
-  "https://i.pravatar.cc/40?img=12",
-  "https://i.pravatar.cc/40?img=32",
-  "https://i.pravatar.cc/40?img=20",
-  "https://i.pravatar.cc/40?img=47",
-];
+// 头像由前端 Avatar 组件按姓名渲染，不再依赖外网图片服务
+export const quickTransfer = ["比亚迪", "吉利新能源", "特斯拉中国", "长安新能源"];
 
 // ---------- 新能源行业模式（industry）mock（对应 Python 后端真实计算值） ----------
 // 行业模式：全部由 data/industry.ts 现算，禁止硬编码结果
@@ -91,9 +87,9 @@ export const industryDonut = [
 ];
 
 export const industryTxns = [
-  { id: 1, name: "比亚迪",     desc: "2024 年销量", date: "2024-12", time: "全年", amount: 3.27, status: "Completed", avatar: "https://ui-avatars.com/api/?name=BYD&background=4F46E5&color=fff" },
-  { id: 2, name: "吉利新能源", desc: "2024 年销量", date: "2024-12", time: "全年", amount: 0.70, status: "Completed", avatar: "https://ui-avatars.com/api/?name=GEELY&background=818CF8&color=fff" },
-  { id: 3, name: "特斯拉中国", desc: "2024 年销量", date: "2024-12", time: "全年", amount: 0.66, status: "Completed", avatar: "https://ui-avatars.com/api/?name=TSLA&background=111&color=fff" },
-  { id: 4, name: "长安新能源", desc: "2024 年销量", date: "2024-12", time: "全年", amount: 0.62, status: "Pending",   avatar: "https://ui-avatars.com/api/?name=CHANGAN&background=F59E0B&color=fff" },
-  { id: 5, name: "奇瑞新能源", desc: "2024 年销量", date: "2024-12", time: "全年", amount: 0.55, status: "Pending",   avatar: "https://ui-avatars.com/api/?name=CHERY&background=10B981&color=fff" },
+  { id: 1, name: "比亚迪",     desc: "2024 年销量", date: "2024-12", time: "全年", amount: 3.27, status: "Completed" },
+  { id: 2, name: "吉利新能源", desc: "2024 年销量", date: "2024-12", time: "全年", amount: 0.70, status: "Completed" },
+  { id: 3, name: "特斯拉中国", desc: "2024 年销量", date: "2024-12", time: "全年", amount: 0.66, status: "Completed" },
+  { id: 4, name: "长安新能源", desc: "2024 年销量", date: "2024-12", time: "全年", amount: 0.62, status: "Pending"   },
+  { id: 5, name: "奇瑞新能源", desc: "2024 年销量", date: "2024-12", time: "全年", amount: 0.55, status: "Pending"   },
 ];

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Search, Bell, Menu, ChevronDown, Moon, Sun } from "lucide-react";
+import Avatar from "./Avatar";
 
 type Props = {
   onMenu: () => void;
@@ -92,7 +93,7 @@ export default function Topbar({ onMenu, dark, onToggleDark }: Props) {
 
       {/* 头像 */}
       <button className="flex items-center gap-2 bg-white pl-1 pr-2 py-1 rounded-chip shadow-card">
-        <img className="w-8 h-8 rounded-full object-cover" src="https://i.pravatar.cc/60?img=1" alt="avatar" />
+        <Avatar name="Nashat Mehboob" size={32} />
         <ChevronDown size={14} className="text-sub" />
       </button>
     </header>

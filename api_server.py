@@ -80,16 +80,17 @@ def build_transactions():
             "time": "全年",
             "amount": float(row.sales_volume_million),
             "status": "Completed" if row.market_share_pct >= 4 else "Pending",
-            "avatar": f"https://i.pravatar.cc/40?img={10 + i}",
         })
     return out
 
 
 def build_cards():
     size = financial_csv.load_market_size()
+    share = financial_csv.load_market_share().sort_values("sales_volume_million", ascending=False)
     return {
         "balance": float(size.iloc[-1]["market_size_billion_yuan"]),
-        "quickTransfer": [f"https://i.pravatar.cc/40?img={n}" for n in (11, 12, 13, 14)],
+        # 快捷转账头像由前端 Avatar 组件按姓名渲染，不依赖外网图片
+        "quickTransfer": [str(n) for n in share["company"].head(4)],
     }
 
 

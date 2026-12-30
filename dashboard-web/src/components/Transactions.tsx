@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { ChevronDown, ChevronRight, Inbox } from "lucide-react";
 import { api, Mode } from "../lib/api";
+import Avatar from "./Avatar";
 
 type Tx = {
   id: number; name: string; desc: string;
   date: string; time: string; amount: number;
-  status: string; avatar: string;
+  status: string;
 };
 
 const statusStyle = (s: string) =>
@@ -56,7 +57,7 @@ export default function Transactions({ mode }: { mode: Mode }) {
             <div key={t.id} className="border border-slate-100 rounded-chip p-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <img className="w-8 h-8 rounded-full object-cover" src={t.avatar} alt="" />
+                  <Avatar name={t.name} size={32} />
                   <div>
                     <p className="text-sm font-medium">{t.name}</p>
                     <p className="text-xs text-sub">{t.desc} · {t.date}</p>
@@ -98,7 +99,7 @@ export default function Transactions({ mode }: { mode: Mode }) {
                   </td>
                   <td className="py-3">
                     <div className="flex items-center gap-2">
-                      <img className="w-8 h-8 rounded-full object-cover" src={t.avatar} alt="" />
+                      <Avatar name={t.name} size={32} />
                       <span className="font-medium">{t.name}</span>
                     </div>
                   </td>
