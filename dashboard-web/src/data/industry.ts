@@ -21,6 +21,9 @@ export const marketSize: MarketSizeRow[] = [
 
 export type ShareRow = { company: string; salesMillion: number; sharePct: number };
 
+/** 市占率统计口径（评阅需明确指标定义，避免与其他口径混用） */
+export const shareCaliber = "新能源乘用车零售口径（乘联会）";
+
 /** 对应 data/sources/market_share_2024.csv */
 export const marketShare2024: ShareRow[] = [
   { company: "比亚迪", salesMillion: 3.27, sharePct: 25.4 },
@@ -112,7 +115,7 @@ export const calculations: Calculation[] = [
     formula: "CR4 = Top4 企业市场份额之和",
     subst: top4.map((x) => `${x.company} ${x.sharePct}%`).join(" + "),
     result: `${cr4Value}%`,
-    scope: "2024 年中国新能源乘用车市场份额",
+    scope: "2024 年中国新能源乘用车零售市场份额（乘联会零售口径）",
     source: "data/sources/market_share_2024.csv",
   },
   {

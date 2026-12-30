@@ -89,7 +89,7 @@ export default function ChartGallery() {
           </ResponsiveContainer>
         </Card>
 
-        <Card title="图3 2024 年市占率（%）" caption="来源：data/sources/market_share_2024.csv">
+        <Card title="图3 2024 年市占率（零售口径，%）" caption="零售口径 · 来源：data/sources/market_share_2024.csv">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={shareData} layout="vertical" margin={{ left: 8 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#F1F5F9" />
@@ -115,7 +115,7 @@ export default function ChartGallery() {
           </ResponsiveContainer>
         </Card>
 
-        <Card title={`图5 CR4 构成（合计 ${cr4Value}%）`} caption="来源：data/sources/market_share_2024.csv">
+        <Card title={`图5 CR4 构成（零售口径，合计 ${cr4Value}%）`} caption="零售口径 · 来源：data/sources/market_share_2024.csv">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={cr4Data} layout="vertical" margin={{ left: 8 }}>
               <XAxis type="number" domain={[0, 100]} tick={axis} axisLine={false} tickLine={false} />
