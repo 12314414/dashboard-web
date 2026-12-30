@@ -17,6 +17,9 @@ import HealthBadge from "./components/HealthBadge";
 import ProfilePage from "./pages/ProfilePage";
 import SettingsPage from "./pages/SettingsPage";
 import MessagesPage from "./pages/MessagesPage";
+import AnalyticsPage from "./pages/AnalyticsPage";
+import UtilitiesPage from "./pages/UtilitiesPage";
+import SupportPage from "./pages/SupportPage";
 import { useDarkMode } from "./lib/useDarkMode";
 import { ToastProvider } from "./lib/toast";
 import type { Mode } from "./lib/api";
@@ -118,13 +121,9 @@ export default function App() {
           {page === "Profile" && <ProfilePage />}
           {page === "Settings" && <SettingsPage />}
           {page === "Messages" && <MessagesPage />}
-
-          {(page === "Utilities" || page === "Analytics" || page === "Support") && (
-            <div className="mt-10 text-center text-sub">
-              <p className="text-lg font-semibold text-ink">{page} 页面</p>
-              <p className="text-sm mt-2">该页面正在建设中，敬请期待 🚀</p>
-            </div>
-          )}
+          {page === "Analytics" && <AnalyticsPage />}
+          {page === "Utilities" && <UtilitiesPage />}
+          {page === "Support" && <SupportPage />}
         </main>
       </div>
     </ToastProvider>
